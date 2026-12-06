@@ -17,8 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Refresh `uv.lock`: `certifi` 2026.11.20, `msgpack` 1.2.4, `virtualenv` 21.16.0, `filelock`
-  4.3.3, `soupsieve` 4.1.4. `soupsieve` 2.10 stays locked for Python < 3.11.5 (docs extra only),
-  because every fixed release requires 3.11.5
+  4.3.3, `soupsieve` 4.1.4
+- `docs` extra: require Python >= 3.11.5 by environment marker. Every `soupsieve` release with a
+  fix for its advisories requires 3.11.5, so the lockfile kept the vulnerable 2.10 for
+  3.11.0–3.11.4. The package itself still supports Python 3.11.0+, as Debian 12 ships 3.11.2
+- `docs` extra: add `linkify-it-py`. `docs/conf.py` has enabled MyST's `linkify` since 0.2.0, so
+  `sphinx-build` failed on a clean install of the extra
 - Security Scanning: the all-extras pip-audit now gates instead of reporting only, since the
   advisory that made it report-only came in through `safety`
 
