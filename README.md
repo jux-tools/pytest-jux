@@ -84,7 +84,7 @@ See [SLSA Verification Guide](docs/security/SLSA_VERIFICATION.md) for complete i
 
 ### Security Framework
 
-- **Automated Scanning**: pip-audit, Ruff (security rules), Safety, Trivy
+- **Automated Scanning**: pip-audit, Ruff (security rules), Trivy
 - **Threat Modeling**: STRIDE methodology with 19 identified threats
 - **Cryptographic Standards**: NIST-compliant algorithms (RSA-SHA256, ECDSA-SHA256)
 - **Supply Chain**: SLSA L2, Dependabot, OpenSSF Scorecard

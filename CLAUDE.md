@@ -58,7 +58,7 @@ This project uses ADRs to track significant architectural decisions. Current dec
   - Ecosystem alignment (signxml, cryptography use Apache 2.0)
 - **[ADR-0005](docs/adr/0005-adopt-python-ecosystem-security-framework.md)**: Adopt Python Ecosystem Security Framework
   - 3-tier implementation (Essential → Supply Chain → Cryptographic Assurance)
-  - Automated scanning (pip-audit, ruff, safety, trivy)
+  - Automated scanning (pip-audit, ruff, trivy)
   - SLSA Build Level 2 compliance (ADR-0006)
   - OpenSSF Best Practices Badge program (ADR-0008)
 - **[ADR-0009](docs/adr/0009-adopt-reuse-spdx-license-identifiers.md)**: Adopt REUSE/SPDX License Identifiers

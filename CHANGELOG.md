@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-06
+
+### Changed
+
+- CI: move every pinned action to its current release, still pinned by commit SHA:
+  `actions/checkout` v7.0.1, `actions/setup-python` v7.1.0, `actions/upload-artifact` v7.0.2,
+  `actions/download-artifact` v8.0.2, `astral-sh/setup-uv` v10.4.2, `codecov/codecov-action`
+  v7.1.1, `github/codeql-action/upload-sarif` v4.39.5. All run on Node.js 24; the Node.js 20
+  versions were deprecated on GitHub-hosted runners. Same set as py-juxlib and py-jxz
+
+### Removed
+
+- `safety` from the optional `security` extra and the `make security-scan` target. CI had not
+  run it since its CLI began requiring an account; pip-audit covers the same ground. It was
+  still locked, and pinned `filelock<4.0` and pulled in `nltk`, holding advisories in `uv.lock`
+  that every fixed release of either would clear (ADR-0005, amended)
+
+### Fixed
+
+- Refresh `uv.lock`: `certifi` 2026.11.20, `msgpack` 1.2.4, `virtualenv` 21.16.0, `filelock`
+  4.3.3, `soupsieve` 4.1.4
+- `docs` extra: require Python >= 3.11.5 by environment marker. Every `soupsieve` release with a
+  fix for its advisories requires 3.11.5, so the lockfile kept the vulnerable 2.10 for
+  3.11.0–3.11.4. The package itself still supports Python 3.11.0+, as Debian 12 ships 3.11.2
+- `docs` extra: add `linkify-it-py`. `docs/conf.py` has enabled MyST's `linkify` since 0.2.0, so
+  `sphinx-build` failed on a clean install of the extra
+- Security Scanning: the all-extras pip-audit now gates instead of reporting only, since the
+  advisory that made it report-only came in through `safety`
+
 ## [0.6.3] - 2026-09-26
 
 ### Fixed
@@ -742,7 +771,8 @@ Tagged but never published to PyPI; see 0.6.2.
 - Vulnerability reporting process established
 - Coordinated disclosure policy (90-day embargo)
 
-[Unreleased]: https://github.com/jux-tools/pytest-jux/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/jux-tools/pytest-jux/compare/v0.6.4...HEAD
+[0.6.4]: https://github.com/jux-tools/pytest-jux/compare/v0.6.3...v0.6.4
 [0.6.0]: https://github.com/jux-tools/pytest-jux/compare/v0.4.3...v0.6.0
 [0.4.3]: https://github.com/jux-tools/pytest-jux/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/jux-tools/pytest-jux/compare/v0.4.1...v0.4.2

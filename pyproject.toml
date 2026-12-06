@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytest-jux"
-version = "0.6.3"
+version = "0.6.4"
 description = "A pytest plugin for signing and publishing JUnit XML test reports to the Jux REST API"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -64,15 +64,18 @@ dev = [
 
 security = [
     "pip-audit>=2.6",
-    "safety>=3.0",
 ]
 
+# Building the docs needs Python >= 3.11.5: every soupsieve release with a fix for
+# its advisories requires it, and furo pulls soupsieve in through beautifulsoup4.
+# The package itself still supports 3.11.0+ (Debian 12 ships 3.11.2).
 docs = [
-    "sphinx>=8.0",
-    "myst-parser>=4.0",
-    "sphinx-argparse-cli>=1.18",
-    "sphinx-autodoc-typehints>=2.0",
-    "furo>=2024.0",  # Modern Sphinx theme
+    "sphinx>=8.0; python_full_version >= '3.11.5'",
+    "myst-parser>=4.0; python_full_version >= '3.11.5'",
+    "linkify-it-py>=2.0; python_full_version >= '3.11.5'",  # docs/conf.py enables MyST linkify
+    "sphinx-argparse-cli>=1.18; python_full_version >= '3.11.5'",
+    "sphinx-autodoc-typehints>=2.0; python_full_version >= '3.11.5'",
+    "furo>=2024.0; python_full_version >= '3.11.5'",  # Modern Sphinx theme
 ]
 
 [project.urls]
