@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CI: move every pinned action to its current release, still pinned by commit SHA:
+  `actions/checkout` v7.0.1, `actions/setup-python` v7.1.0, `actions/upload-artifact` v7.0.2,
+  `actions/download-artifact` v8.0.2, `astral-sh/setup-uv` v10.4.2, `codecov/codecov-action`
+  v7.1.1, `github/codeql-action/upload-sarif` v4.39.5. All run on Node.js 24; the Node.js 20
+  versions were deprecated on GitHub-hosted runners. Same set as py-juxlib and py-jxz
+
 ### Removed
 
 - `safety` from the optional `security` extra and the `make security-scan` target. CI had not
