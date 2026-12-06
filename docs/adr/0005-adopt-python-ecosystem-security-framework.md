@@ -6,6 +6,11 @@ Date: 2025-10-15
 
 Accepted
 
+Amended 2026-12-06: **safety** removed from Tier 1. Its CLI came to require an account,
+so CI stopped running it and pip-audit took over (Sprint 5); it stayed only as a
+dependency of the optional `security` extra, where it pinned `filelock<4.0` and pulled
+in `nltk`, both of which carried unfixed advisories into `uv.lock`.
+
 ## Context
 
 pytest-jux handles cryptographic operations (XML digital signatures) and integrates with infrastructure test automation workflows. This creates significant security requirements:
@@ -30,7 +35,7 @@ We will adopt a comprehensive Python ecosystem security framework with three tie
 **Automated Vulnerability Scanning**:
 - **pip-audit** (PyPA official): Scan dependencies for known vulnerabilities
 - **ruff**: Static security analysis for Python code (flake8-bandit rules)
-- **safety**: Dependency vulnerability database scanner
+- ~~**safety**: Dependency vulnerability database scanner~~ (removed 2026-12-06, see Status)
 - **OpenSSF Scorecard**: Automated security best practices scoring
 
 **CI/CD Integration**:
@@ -146,7 +151,7 @@ We will adopt a comprehensive Python ecosystem security framework with three tie
 6. Implement GitHub Actions security workflow
 7. Add security pre-commit hooks
 8. Create security test suite skeleton
-9. Configure pip-audit and safety
+9. Configure pip-audit (and safety, removed 2026-12-06)
 10. Enable Dependabot
 
 ### Phase 2: Supply Chain (Pre-1.0 - Weeks 3-6)

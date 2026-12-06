@@ -167,7 +167,7 @@ This document identifies threats using the STRIDE model and documents mitigation
 
 **Mitigations**:
 - ✅ Dependency pinning with hashes (pip-tools --require-hashes)
-- ✅ Automated vulnerability scanning (pip-audit, safety)
+- ✅ Automated vulnerability scanning (pip-audit, Trivy)
 - ✅ Dependabot for security updates
 - ✅ Supply chain security via Trusted Publishers (post-1.0)
 - 📋 Regular security audits of dependencies

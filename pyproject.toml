@@ -64,7 +64,6 @@ dev = [
 
 security = [
     "pip-audit>=2.6",
-    "safety>=3.0",
 ]
 
 docs = [

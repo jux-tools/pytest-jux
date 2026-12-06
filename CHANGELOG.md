@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- `safety` from the optional `security` extra and the `make security-scan` target. CI had not
+  run it since its CLI began requiring an account; pip-audit covers the same ground. It was
+  still locked, and pinned `filelock<4.0` and pulled in `nltk`, holding advisories in `uv.lock`
+  that every fixed release of either would clear (ADR-0005, amended)
+
+### Fixed
+
+- Refresh `uv.lock`: `certifi` 2026.11.20, `msgpack` 1.2.4, `virtualenv` 21.16.0, `filelock`
+  4.3.3, `soupsieve` 4.1.4. `soupsieve` 2.10 stays locked for Python < 3.11.5 (docs extra only),
+  because every fixed release requires 3.11.5
+- Security Scanning: the all-extras pip-audit now gates instead of reporting only, since the
+  advisory that made it report-only came in through `safety`
+
 ## [0.6.3] - 2026-09-26
 
 ### Fixed

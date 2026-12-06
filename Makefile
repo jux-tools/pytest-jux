@@ -67,8 +67,6 @@ security-scan:
 	pip-audit || true
 	@echo "\n=== Ruff Security Rules ==="
 	ruff check --select S pytest_jux/ || true
-	@echo "\n=== Safety ==="
-	safety check --short-report || true
 
 security-test:
 	@echo "Running security test suite..."

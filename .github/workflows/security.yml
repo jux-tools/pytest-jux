@@ -56,11 +56,9 @@ jobs:
             exit 1
           }
 
-      # Reported, not gating: the optional `security` and `docs` extras are not
-      # installed by CI. safety (security extra) pulls in nltk, whose advisory
-      # PYSEC-2026-3740 has no fixed release yet.
-      - name: Run pip-audit on all extras (report only)
-        continue-on-error: true
+      # The optional `security` and `docs` extras are not installed by CI, but
+      # they are locked, and Trivy scans the whole uv.lock: gate on them too.
+      - name: Run pip-audit on all extras
         run: |
           uvx pip-audit --no-deps --disable-pip -r all-extras-requirements.txt --desc --strict
 
@@ -68,14 +66,6 @@ jobs:
         run: |
           uv run ruff check --select S --output-format json pytest_jux/ > ruff-security-report.json || true
           uv run ruff check --select S pytest_jux/
-        continue-on-error: true
-
-      - name: Run Safety (Vulnerability Scanner)
-        run: |
-          # Safety CLI now requires authentication for most features
-          # Use pip-audit instead (official PyPA tool, no auth required)
-          echo "Note: Safety CLI requires authentication. Using pip-audit for vulnerability scanning."
-          echo "pip-audit results are available in the pip-audit-report artifact."
         continue-on-error: true
 
       - name: Upload pip-audit report
