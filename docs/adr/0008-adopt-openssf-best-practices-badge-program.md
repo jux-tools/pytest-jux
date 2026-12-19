@@ -6,6 +6,10 @@
 **Consulted**: OpenSSF Best Practices Badge criteria, security community standards
 **Informed**: pytest-jux contributors and users
 
+**Amended** 2026-12-19: the static analysis tools are ruff and **ty**, which replaced
+mypy. See the amendment to
+[ADR-0003](0003-use-python3-pytest-lxml-signxml-sqlalchemy-stack.md).
+
 ## Context
 
 ### Current State

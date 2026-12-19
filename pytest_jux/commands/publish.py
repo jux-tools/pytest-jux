@@ -13,6 +13,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 import configargparse
 from rich.console import Console
@@ -185,7 +186,7 @@ def publish_single_file(
     dry_run: bool = False,
     verbose: bool = False,
     json_output: bool = False,
-) -> tuple[bool, dict]:
+) -> tuple[bool, dict[str, Any]]:
     """Publish a single XML file to Jux API.
 
     Args:
@@ -198,7 +199,7 @@ def publish_single_file(
     Returns:
         Tuple of (success, result_dict)
     """
-    result: dict = {
+    result: dict[str, Any] = {
         "file": str(file_path),
         "success": False,
         "error": None,
@@ -249,7 +250,7 @@ def publish_queue(
     dry_run: bool = False,
     verbose: bool = False,
     json_output: bool = False,
-) -> tuple[int, int, list[dict]]:
+) -> tuple[int, int, list[dict[str, Any]]]:
     """Publish all queued reports to Jux API.
 
     Args:
@@ -263,7 +264,7 @@ def publish_queue(
         Tuple of (success_count, failure_count, results_list)
     """
     queued_hashes = storage.list_queued_reports()
-    results: list[dict] = []
+    results: list[dict[str, Any]] = []
     success_count = 0
     failure_count = 0
 
@@ -271,7 +272,7 @@ def publish_queue(
         return 0, 0, results
 
     for report_hash in queued_hashes:
-        result: dict = {
+        result: dict[str, Any] = {
             "hash": report_hash,
             "success": False,
             "error": None,
@@ -353,7 +354,7 @@ def main(args: list[str] | None = None) -> int:
             max_retries=parsed_args.max_retries,
         )
 
-        json_result: dict = {
+        json_result: dict[str, Any] = {
             "success": False,
             "dry_run": parsed_args.dry_run,
             "published": 0,

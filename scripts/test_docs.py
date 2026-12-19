@@ -268,7 +268,7 @@ def find_markdown_files(path: Path) -> list[Path]:
     return sorted(path.glob("**/*.md"))
 
 
-def main():
+def main() -> int:
     """Main entry point."""
     parser = argparse.ArgumentParser(
         description="Test code examples in pytest-jux documentation",

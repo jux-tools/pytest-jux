@@ -114,17 +114,17 @@ def pytest_configure(config: pytest.Config) -> None:
     jux_api_max_retries = config_manager.get("jux_api_max_retries")
 
     # Store merged configuration in config object for later use
-    config._jux_enabled = jux_enabled  # type: ignore[attr-defined]
-    config._jux_sign = jux_sign  # type: ignore[attr-defined]
-    config._jux_key_path = jux_key  # type: ignore[attr-defined]
-    config._jux_cert_path = jux_cert  # type: ignore[attr-defined]
-    config._jux_publish = jux_publish  # type: ignore[attr-defined]
-    config._jux_storage_mode = jux_storage_mode  # type: ignore[attr-defined]
-    config._jux_storage_path = jux_storage_path  # type: ignore[attr-defined]
-    config._jux_api_url = jux_api_url  # type: ignore[attr-defined]
-    config._jux_bearer_token = jux_bearer_token  # type: ignore[attr-defined]
-    config._jux_api_timeout = jux_api_timeout  # type: ignore[attr-defined]
-    config._jux_api_max_retries = jux_api_max_retries  # type: ignore[attr-defined]
+    config._jux_enabled = jux_enabled  # ty: ignore[missing-attribute]
+    config._jux_sign = jux_sign  # ty: ignore[missing-attribute]
+    config._jux_key_path = jux_key  # ty: ignore[missing-attribute]
+    config._jux_cert_path = jux_cert  # ty: ignore[missing-attribute]
+    config._jux_publish = jux_publish  # ty: ignore[missing-attribute]
+    config._jux_storage_mode = jux_storage_mode  # ty: ignore[missing-attribute]
+    config._jux_storage_path = jux_storage_path  # ty: ignore[missing-attribute]
+    config._jux_api_url = jux_api_url  # ty: ignore[missing-attribute]
+    config._jux_bearer_token = jux_bearer_token  # ty: ignore[missing-attribute]
+    config._jux_api_timeout = jux_api_timeout  # ty: ignore[missing-attribute]
+    config._jux_api_max_retries = jux_api_max_retries  # ty: ignore[missing-attribute]
 
     # Validate configuration if plugin is enabled
     if jux_enabled:

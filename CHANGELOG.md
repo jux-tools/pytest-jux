@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-19
+
+### Changed
+
+- Development: check types with `ty` instead of `mypy`. Ruff's `ANN` rules and three optional ty
+  rules keep most of what mypy's strict mode enforced
+- Development: run the git hooks with `prek` instead of `pre-commit`
+- Development: `prek run --all-files` passes again. The ruff hook moves from v0.8.6 to
+  v0.16.9, the version in `uv.lock`; generated documentation and files that show a
+  placeholder PEM header are exempt from the hooks they failed
+- Development: track the push guard as `scripts/check-push-refs.sh`, run from git's
+  configuration. It now checks every ref of a push and no longer stops the pre-push checks
+  from running on pushes to GitHub
+
 ## [0.6.4] - 2026-12-06
 
 ### Changed
