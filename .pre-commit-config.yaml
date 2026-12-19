@@ -14,9 +14,12 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
+      # Generated files keep the form their tool wrote: the Structurizr export
+      # and Sphinx's autosummary stubs
       - id: trailing-whitespace
-        exclude: \.md$
+        exclude: \.md$|^docs/(architecture/(static/|workspace\.json$)|reference/api/_autosummary/)
       - id: end-of-file-fixer
+        exclude: ^docs/(architecture/(static/|workspace\.json$)|reference/api/_autosummary/)
       - id: check-yaml
       - id: check-json
       - id: check-toml
@@ -24,7 +27,16 @@ repos:
         args: ['--maxkb=1000']
       - id: check-merge-conflict
       - id: detect-private-key
-        exclude: ^tests/fixtures/
+        # Documentation and tests that show a PEM header, not a key
+        exclude: |
+          (?x)^(
+            tests/fixtures/.*|
+            tests/commands/test_keygen\.py|
+            docs/howto/secure-key-storage\.md|
+            docs/reference/api/signer\.md|
+            docs/research/pytest-jux-signing-implementation\.md|
+            docs/tutorials/setting-up-signing-keys\.md
+          )$
       - id: check-case-conflict
       - id: check-symlinks
 
@@ -36,11 +48,12 @@ repos:
 
   # Python formatting and linting with ruff (fast, all-in-one)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
+    rev: v0.16.9 # same version as uv.lock
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
+        types_or: [python, pyi] # not the code blocks in Markdown
 
   # ==========================================================================
   # Stage 2: Pre-push (thorough, <3 minutes)
