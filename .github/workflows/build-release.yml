@@ -66,6 +66,13 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Building version: ${VERSION}"
 
+      # Checked before anything is published: the release notes are made from it.
+      - name: Check that the changelog has an entry for this version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          scripts/changelog-section.sh "$VERSION"
+
       - name: Build package
         run: |
           python -m build
@@ -168,7 +175,7 @@ jobs:
 
   publish-pypi:
     name: Publish to PyPI
-    needs: [build, provenance]
+    needs: [build, sbom, provenance]  # nothing is published until the SBOM passes
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -264,10 +271,7 @@ jobs:
           VERSION="${{ steps.version.outputs.version }}"
           VERSION_NUM="${VERSION#v}"
 
-          # Extract changelog section for this version
-          awk "/## \[${VERSION_NUM}\]/,/## \[/" CHANGELOG.md | \
-            sed '$d' | \
-            tail -n +2 > release_notes.md
+          scripts/changelog-section.sh "$VERSION_NUM" > release_notes.md
 
           # Add SLSA verification and SBOM instructions
           cat >> release_notes.md <<'EOF'

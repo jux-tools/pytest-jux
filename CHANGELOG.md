@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Releases attach their SBOM, and it lists the runtime dependencies. Until now the release
   workflow generated one with no components and did not attach it
+- The GitHub release notes include the changelog entry; until now they left it out. A release
+  without an entry, or with an incomplete SBOM, stops before anything is published
 - The release notes show the real version in their verification commands
 - The SBOM guide describes the SBOM that is published, with commands that work
 
