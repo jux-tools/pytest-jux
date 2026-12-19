@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- 48 broken links in the documentation, and a table that did not render
 - Releases attach their SBOM, and it lists the runtime dependencies. Until now the release
   workflow generated one with no components and did not attach it
 - The GitHub release notes include the changelog entry; until now they left it out. A release
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Development: check the dependencies in `uv.lock` for known vulnerabilities with `pip-audit` before
   each push
+- Development: check links and tables in the Markdown files with `rumdl`
 - Development: scan the whole history for secrets before each push and in CI. The CI scan looked at
   staged changes only, so it checked nothing
 - Development: ruff 0.17.8, and the hooks run the version in `uv.lock`

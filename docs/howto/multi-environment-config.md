@@ -753,7 +753,7 @@ make test-production
 
 Now that you understand multi-environment configuration:
 
-- **[Managing Cached Reports](managing-cached-reports.md)** - Maintain local storage
+- **[Managing Cached Reports](manage-report-cache.md)** - Maintain local storage
 - **[CI/CD Deployment](ci-cd-deployment.md)** - Deploy to CI/CD pipelines
 - **[Troubleshooting Guide](troubleshooting.md)** - Fix configuration issues
 

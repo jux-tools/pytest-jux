@@ -61,6 +61,7 @@ dev = [
     "responses>=0.25",
     "hypothesis>=6.92",
     "prek>=0.5.10",
+    "rumdl>=0.4.2",
     "pip-audit>=2.7",
 ]
 
@@ -158,6 +159,14 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "htmlcov"
+
+[tool.rumdl]
+# What breaks a page for its reader. The style rules are left off.
+enable = [
+    "MD051",  # links to a heading that does not exist
+    "MD056",  # table rows with the wrong number of cells
+    "MD057",  # relative links to a file that does not exist
+]
 
 [tool.ty.rules]
 # Off by default, and part of what mypy's strict mode checked. Missing annotations

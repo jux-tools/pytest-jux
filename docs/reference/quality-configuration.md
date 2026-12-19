@@ -12,6 +12,7 @@ The quality settings of pytest-jux, and where each check runs.
 | Secrets in the whole history (gitleaks) | - | Yes | Yes | Uses `.gitleaks.toml`; false positives in `.gitleaksignore` |
 | Linting (ruff check) | Yes | - | Yes | Auto-fix |
 | Formatting (ruff format) | Yes | - | Yes | Auto-fix; Python only, not the code blocks in Markdown |
+| Markdown links and tables (rumdl) | Yes | - | Yes | Links within the repository only; rules in `[tool.rumdl]` |
 | Type checking (ty) | - | Yes | Yes | Checks pytest_jux; with ruff's ANN rules |
 | Known vulnerabilities (pip-audit) | - | Yes | Yes | All of `uv.lock`, through `scripts/audit-dependencies.sh` |
 | Tests, except slow and integration | - | Yes | Yes | |

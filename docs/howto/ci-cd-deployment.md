@@ -743,9 +743,8 @@ jux-cache stats
 Now that pytest-jux is deployed in CI/CD:
 
 - **[Multi-Environment Configuration](multi-environment-config.md)** - Configure per-environment settings
-- **[Managing Cached Reports](managing-cached-reports.md)** - Maintain local storage
+- **[Managing Cached Reports](manage-report-cache.md)** - Maintain local storage
 - **[Troubleshooting Guide](troubleshooting.md)** - Fix common issues
-- **[Monitoring Guide](monitoring.md)** - Set up alerts and dashboards
 
 ## Related Documentation
 

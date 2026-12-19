@@ -478,7 +478,7 @@ See CLI tool documentation for complete usage details.
 
 ## Documentation
 
-**Complete Documentation Index**: See **[docs/INDEX.md](docs/INDEX.md)** for a complete map of all available documentation.
+**Complete Documentation Index**: See **[docs/index.md](docs/index.md)** for a complete map of all available documentation.
 
 This project follows the [Diátaxis framework](https://diataxis.fr/), organizing documentation into four categories:
 
@@ -561,7 +561,7 @@ Conceptual understanding and design discussions:
 - **Troubleshoot issues** → [Troubleshooting Guide](docs/howto/troubleshooting.md)
 - **Look up CLI commands** → [CLI Reference](docs/reference/cli/index.md)
 - **Understand security** → [Security Explanation](docs/explanation/security.md)
-- **Browse all docs** → [Complete Documentation Index](docs/INDEX.md)
+- **Browse all docs** → [Complete Documentation Index](docs/index.md)
 
 ## Development
 

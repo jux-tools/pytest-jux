@@ -793,8 +793,7 @@ if __name__ == "__main__":
 ### Advanced → Production
 
 - **[Security Best Practices](../explanation/security.md)**: Production security
-- **[Monitoring Guide](../howto/monitoring.md)**: Monitor signing operations
-- **[Performance Optimization](../howto/performance.md)**: Optimize batch processing
+- **[Performance](../explanation/performance.md)**: Where the time goes
 
 ### API Reference
 

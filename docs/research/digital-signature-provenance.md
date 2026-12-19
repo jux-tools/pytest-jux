@@ -588,8 +588,8 @@ The choice of trust model should match your security requirements and audience.
 ### pytest-jux Documentation
 
 - [Research: XMLDSig and GPG Compatibility](./xmldsig-gpg-compatibility.md)
-- [How-To: Sign Test Reports](../howto/sign-test-reports.md)
-- [Security: Digital Signatures](../security/digital-signatures.md)
+- [Tutorial: First Signed Report](../tutorials/first-signed-report.md)
+- [Security](../explanation/security.md)
 
 ---
 

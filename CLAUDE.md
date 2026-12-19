@@ -26,7 +26,7 @@ pytest-jux is part of a **client-server architecture**:
 - **jux-openapi (API Contract)**: Source of truth for the REST API specification
   - OpenAPI specs: `../jux-openapi/specs/v1/`
   - Versioning policy: `../jux-openapi/docs/VERSIONING.md`
-  - See [jux-openapi](../jux-openapi/) for full documentation
+  - See [jux-openapi](https://github.com/jux-tools/jux-openapi) for full documentation
 
 **API Compliance**: pytest-jux v0.4.0 is compliant with jux-openapi API v1.0.0.
 
@@ -70,7 +70,7 @@ This project uses ADRs to track significant architectural decisions. Current dec
   - SQLAlchemy, Alembic, psycopg removed (not used in client-side plugin)
   - Database functionality resides in Jux API Server (separate project)
   - Reduces installation size by ~15MB
-- **[ADR-0011](docs/adr/0011-integrate-pytest-metadata.md)**: Integrate pytest-metadata for XML-embedded metadata
+- **[ADR-0011](docs/adr/0011-integrate-metadata-with-pytest-metadata.md)**: Integrate pytest-metadata for XML-embedded metadata
   - Remove JSON sidecar files (breaking change)
   - Embed all metadata in JUnit XML `<properties>` elements
   - Include metadata in XMLDSig signature for tamper-proof provenance
@@ -728,7 +728,7 @@ Each sprint should have:
 - [JUnit XML Schema](https://github.com/windyroad/JUnit-Schema/blob/master/JUnit.xsd)
 - [C4 Model](https://c4model.com/)
 - [Structurizr DSL](https://docs.structurizr.com/dsl)
-- [AI-Assisted Project Orchestration Patterns](../ai-assisted-project-orchestration/)
+- AI-Assisted Project Orchestration Patterns (a private repository)
 
 ## Status
 

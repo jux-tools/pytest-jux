@@ -418,7 +418,7 @@ jq '.components[] | select(.name == "lxml")' "pytest-jux-${VERSION}-sbom.cdx.jso
 
 - [ADR-0006: Adopt SLSA Build Level 2](../adr/0006-adopt-slsa-build-level-2-compliance.md)
 - [Sprint 5: SLSA Compliance](../sprints/sprint-05-slsa-compliance.md)
-- [Sprint 6: OpenSSF Best Practices](../sprints/sprint-06-openssf-badge.md)
+- [Sprint 6: OpenSSF Best Practices](../sprints/sprint-06-openssf-best-practices-badge.md)
 - [Security Policy](SECURITY.md)
 - [Threat Model](THREAT_MODEL.md)
 
