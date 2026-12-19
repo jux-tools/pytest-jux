@@ -139,11 +139,10 @@ uv run ruff check .
 uv run ruff check --fix .  # Auto-fix where possible
 
 # Type checking
-uv run mypy pytest_jux
-uv run mypy --strict pytest_jux  # Strict mode for crypto code
+uv run ty check pytest_jux
 
 # Run all quality checks
-uv run ruff check . && uv run mypy pytest_jux
+uv run ruff check . && uv run ty check pytest_jux
 ```
 
 ### Testing
@@ -330,7 +329,7 @@ git branch -d hotfix/0.1.x
 ### Development Tools
 
 - **ruff**: Fast linter and formatter (replaces black, isort, flake8)
-- **mypy**: Static type checking
+- **ty**: Static type checking
 - **pytest-cov**: Coverage reporting
 - **pytest-mock**: Mocking support
 - **pytest-xdist**: Parallel test execution
@@ -650,7 +649,7 @@ pytest --junit-xml=report.xml --metadata project "my-custom-project-name"
 ### Cryptographic Code Requirements
 
 1. **100% Test Coverage**: All crypto code paths must be tested
-2. **Type Checking**: Use mypy strict mode
+2. **Type Checking**: Use ty, with the rules in `pyproject.toml`
 3. **Human Review**: All crypto changes require manual review
 4. **Dependency Auditing**: Regular security scans of dependencies
 5. **Key Management**: Document secure key storage practices
@@ -660,7 +659,7 @@ pytest --junit-xml=report.xml --metadata project "my-custom-project-name"
 Before committing crypto-related changes:
 
 - [ ] 100% test coverage for new crypto code
-- [ ] mypy passes in strict mode (`uv run mypy --strict pytest_jux`)
+- [ ] ty passes (`uv run ty check pytest_jux`)
 - [ ] Manual code review completed
 - [ ] Security implications documented
 - [ ] Test with invalid/malicious inputs
@@ -694,7 +693,7 @@ Each sprint should have:
 1. **Write Test** (Red): Test that fails for new behavior
 2. **Implement** (Green): Minimal code to pass test
 3. **Refactor**: Improve code quality
-4. **Type Check**: Ensure mypy passes (`uv run mypy pytest_jux`)
+4. **Type Check**: Ensure ty passes (`uv run ty check pytest_jux`)
 5. **Format**: Run ruff format (`uv run ruff format .`)
 6. **Coverage**: Verify ≥88% coverage (≥90% for crypto modules)
 7. **Commit**: Use conventional commit format
@@ -704,7 +703,7 @@ Each sprint should have:
 
 - [ ] All tests pass (`uv run pytest`)
 - [ ] Code coverage ≥88% overall (≥90% for crypto modules)
-- [ ] Type checking passes (`uv run mypy pytest_jux`)
+- [ ] Type checking passes (`uv run ty check pytest_jux`)
 - [ ] Code formatted (`uv run ruff format --check .`)
 - [ ] Linting clean (`uv run ruff check .`)
 - [ ] Documentation updated (if needed)

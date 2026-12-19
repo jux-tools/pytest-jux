@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Development: check types with `ty` instead of `mypy`. Ruff's `ANN` rules and three optional ty
+  rules keep most of what mypy's strict mode enforced
 - Development: run the git hooks with `prek` instead of `pre-commit`
 - Development: `prek run --all-files` passes again. The ruff hook moves from v0.8.6 to
   v0.16.9, the version in `uv.lock`; generated documentation and files that show a

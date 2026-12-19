@@ -158,7 +158,7 @@ This document tracks pytest-jux's readiness for the OpenSSF Best Practices Badge
 
 | Criterion | Status | Evidence | Notes |
 |-----------|--------|----------|-------|
-| **static_analysis** | ✅ PASS | ruff, mypy | Automated static analysis |
+| **static_analysis** | ✅ PASS | ruff, ty | Automated static analysis |
 | **static_analysis_common_vulnerabilities** | ✅ PASS | ruff --select S (bandit rules) | Security-focused linting |
 | **static_analysis_fixed** | ✅ PASS | Pre-commit hooks, CI enforcement | All warnings fixed |
 | **static_analysis_often** | ✅ PASS | Every commit (pre-commit), every PR (CI) | Continuous analysis |
@@ -225,7 +225,7 @@ This document tracks pytest-jux's readiness for the OpenSSF Best Practices Badge
 - **PyPI Attestations**: Package provenance on PyPI
 - **SBOM**: CycloneDX 1.6 JSON format in every release
 - **Dependency Scanning**: pip-audit, Trivy, Dependabot
-- **Static Analysis**: ruff, mypy (including security rules)
+- **Static Analysis**: ruff, ty (including security rules)
 - **Test Coverage**: 89.70% (above 80% requirement)
 - **Cryptography**: Strong algorithms only (RSA-2048+, ECDSA P-256+, SHA-256+)
 - **Secure RNG**: secrets module, cryptography library

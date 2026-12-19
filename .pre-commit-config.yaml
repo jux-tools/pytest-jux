@@ -61,11 +61,11 @@ repos:
 
   - repo: local
     hooks:
-      # Type checking with mypy (strict mode)
+      # Type checking with ty
       # Uses uv run to pick up dev deps (types-requests, etc.) automatically
-      - id: mypy
-        name: mypy type checking
-        entry: uv run mypy pytest_jux
+      - id: ty
+        name: ty type checking
+        entry: uv run ty check pytest_jux
         language: system
         types: [python]
         pass_filenames: false

@@ -18,7 +18,7 @@ help:
 	@echo "Code Quality:"
 	@echo "  make lint            Run ruff linter"
 	@echo "  make format          Format code with ruff"
-	@echo "  make type-check      Run mypy type checking"
+	@echo "  make type-check      Run ty type checking"
 	@echo "  make quality         Run all quality checks"
 	@echo ""
 	@echo "Security:"
@@ -57,7 +57,7 @@ format:
 	ruff format .
 
 type-check:
-	mypy pytest_jux
+	ty check pytest_jux
 
 quality: lint type-check
 	@echo "✓ All quality checks passed"
