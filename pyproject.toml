@@ -59,7 +59,7 @@ dev = [
     "types-requests>=2.31",
     "responses>=0.25",
     "hypothesis>=6.92",
-    "pre-commit>=3.5",
+    "prek>=0.5.10",
 ]
 
 security = [

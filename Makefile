@@ -35,7 +35,9 @@ install:
 
 install-dev:
 	uv pip install -e ".[dev,security]"
-	pre-commit install
+	prek install --hook-type pre-commit --hook-type pre-push
+	git config hook.push-refs.event pre-push
+	git config hook.push-refs.command scripts/check-push-refs.sh
 
 # Testing
 test:

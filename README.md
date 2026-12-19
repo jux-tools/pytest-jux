@@ -578,8 +578,10 @@ source .venv/bin/activate  # or: .venv\Scripts\activate on Windows
 # Install development dependencies
 uv pip install -e ".[dev,security]"
 
-# Install pre-commit hooks
-pre-commit install
+# Install the git hooks, then the push guard (git 2.54 or later)
+prek install --hook-type pre-commit --hook-type pre-push
+git config hook.push-refs.event pre-push
+git config hook.push-refs.command scripts/check-push-refs.sh
 ```
 
 ### Development Commands

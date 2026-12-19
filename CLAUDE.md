@@ -113,8 +113,10 @@ uv venv
 # Install dependencies (development mode, using uv)
 uv pip install -e ".[dev]"
 
-# Install pre-commit hooks
-uv run pre-commit install
+# Install the git hooks, then the push guard (git 2.54 or later)
+uv run prek install --hook-type pre-commit --hook-type pre-push
+git config hook.push-refs.event pre-push
+git config hook.push-refs.command scripts/check-push-refs.sh
 ```
 
 **Why uv?**
@@ -477,7 +479,7 @@ pytest-jux/
 ├── .github/                # GitHub workflows (CI/CD)
 ├── pyproject.toml          # Project metadata and dependencies
 ├── .editorconfig           # Editor formatting rules
-├── .pre-commit-config.yaml # Pre-commit hooks
+├── .pre-commit-config.yaml # Git hook definitions, run by prek
 ├── .gitignore             # Git ignore patterns
 ├── CHANGELOG.md            # Change log
 ├── README.md              # Project overview
