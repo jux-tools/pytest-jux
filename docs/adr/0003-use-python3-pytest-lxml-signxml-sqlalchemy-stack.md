@@ -15,6 +15,12 @@ The following sections **remain valid**:
 - CLI tools and user experience
 - Development tools
 
+Amended 2026-12-19: **ty** replaces mypy as the type checker. Three ty rules that are
+off by default (`missing-type-argument`, `unsound-return`, `unused-ignore-comment`) and
+ruff's `ANN` rules keep the checks mypy made on returned `Any`, unused ignore comments
+and missing annotations, and add one on bare generics. Comparisons between unrelated
+types, which mypy reported, are no longer checked.
+
 ## Context
 
 The pytest-jux project is a pytest plugin that signs JUnit XML reports and publishes them to a Jux REST API. The implementation requires:
