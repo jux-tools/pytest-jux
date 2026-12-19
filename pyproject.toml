@@ -50,7 +50,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "ruff>=0.1",
+    "ruff>=0.17.8",
     "ty>=1.5.0",
     "pytest-cov>=4.1",
     "pytest-mock>=3.12",
@@ -61,6 +61,7 @@ dev = [
     "responses>=0.25",
     "hypothesis>=6.92",
     "prek>=0.5.10",
+    "pip-audit>=2.7",
 ]
 
 security = [
@@ -194,6 +195,7 @@ mypy-init-return = true  # __init__ needs no return type if its arguments have t
 "tests/*" = ["ANN", "B008", "S101", "S320"]  # S101: assert; S320: lxml parses test-generated fixtures
 
 [tool.ruff.format]
+exclude = ["*.md"]  # ruff would also format the code blocks in Markdown
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false

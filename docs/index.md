@@ -96,6 +96,7 @@ Complete technical reference documentation:
 
 ### Configuration & Error Codes
 - **[Configuration Reference](reference/configuration.md)** - All configuration options (CLI, environment, files)
+- **[Quality Configuration](reference/quality-configuration.md)** - Checks in the git hooks and CI
 - **[Error Code Reference](reference/error-codes.md)** - Complete error catalog with solutions
 
 ---

@@ -16,6 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The release notes show the real version in their verification commands
 - The SBOM guide describes the SBOM that is published, with commands that work
 
+### Changed
+
+- Development: check the dependencies in `uv.lock` for known vulnerabilities with `pip-audit` before
+  each push
+- Development: scan the whole history for secrets before each push and in CI. The CI scan looked at
+  staged changes only, so it checked nothing
+- Development: ruff 0.17.8, and the hooks run the version in `uv.lock`
+- Development: CI runs linting, formatting and type checking, and tests Python 3.13
+- Development: one coverage target, the enforced 85%
+
 ## [0.6.5] - 2026-12-19
 
 ### Changed

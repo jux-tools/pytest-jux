@@ -247,7 +247,7 @@ git push home --delete release/0.1.x  # If pushed to remote
 
 #### Quick Reference: Remote Names
 
-- **home**: Primary remote (ssh://gm@yoda.local:2022/volume1/git/pytest-jux.git)
+- **home**: Primary remote (private Git server)
   - All branches can be pushed here
 - **github**: Secondary remote (git@github.com:jrjsmrtn/pytest-jux.git)
   - Only `main` branch allowed (enforced by pre-push hook)
@@ -346,8 +346,7 @@ Following ADR-0002, this project uses **TDD-only** (no BDD) because it's a techn
 
 ### Test Coverage Requirements
 
-- **Overall**: >85% code coverage
-- **Cryptographic Code**: 100% coverage (security-critical)
+- **Overall**: at least 85%, enforced by pytest
 - **Property-Based Testing**: Use hypothesis for C14N edge cases
 
 ### Test Structure
@@ -648,7 +647,7 @@ pytest --junit-xml=report.xml --metadata project "my-custom-project-name"
 
 ### Cryptographic Code Requirements
 
-1. **100% Test Coverage**: All crypto code paths must be tested
+1. **Tests**: All crypto code paths must be tested
 2. **Type Checking**: Use ty, with the rules in `pyproject.toml`
 3. **Human Review**: All crypto changes require manual review
 4. **Dependency Auditing**: Regular security scans of dependencies
@@ -658,7 +657,7 @@ pytest --junit-xml=report.xml --metadata project "my-custom-project-name"
 
 Before committing crypto-related changes:
 
-- [ ] 100% test coverage for new crypto code
+- [ ] New crypto code paths are tested
 - [ ] ty passes (`uv run ty check pytest_jux`)
 - [ ] Manual code review completed
 - [ ] Security implications documented
@@ -695,14 +694,14 @@ Each sprint should have:
 3. **Refactor**: Improve code quality
 4. **Type Check**: Ensure ty passes (`uv run ty check pytest_jux`)
 5. **Format**: Run ruff format (`uv run ruff format .`)
-6. **Coverage**: Verify ≥88% coverage (≥90% for crypto modules)
+6. **Coverage**: Verify at least 85%
 7. **Commit**: Use conventional commit format
 8. **Update Docs**: If needed (Diátaxis structure)
 
 ### Pull Request Checklist
 
 - [ ] All tests pass (`uv run pytest`)
-- [ ] Code coverage ≥88% overall (≥90% for crypto modules)
+- [ ] Code coverage at least 85%
 - [ ] Type checking passes (`uv run ty check pytest_jux`)
 - [ ] Code formatted (`uv run ruff format --check .`)
 - [ ] Linting clean (`uv run ruff check .`)

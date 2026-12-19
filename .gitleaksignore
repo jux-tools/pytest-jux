@@ -1,0 +1,8 @@
+# Test keys, see tests/fixtures/keys/README.md
+44b4543daacfd0d08ff46e125d3482df337f7108:tests/fixtures/keys/ecdsa_p256.pem:private-key:1
+44b4543daacfd0d08ff46e125d3482df337f7108:tests/fixtures/keys/rsa_2048.pem:private-key:1
+# Documentation examples and a test that checks for a PEM header
+7cbd68ba305989313347d2c35e0a85ad1c64ef94:docs/research/pytest-jux-signing-implementation.md:private-key:118
+8d30ae3ac01df8ab54fdf9782394b10636a09227:docs/reference/api/signer.md:private-key:69
+bf6dfdf3eb746cfc1a2d3aab126a681b54035b42:docs/howto/rotate-signing-keys.md:generic-api-key:112
+e68b8d31695da4964d802806995a59c669fc2fb2:tests/commands/test_keygen.py:private-key:145

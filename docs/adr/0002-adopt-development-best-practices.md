@@ -6,6 +6,10 @@ Date: 2025-10-15
 
 Accepted
 
+Amended 2026-12-19: the one coverage target is the enforced 85%. The separate target for
+cryptographic code is dropped: that code moved to py-juxlib, and the modules here re-export or
+wrap it.
+
 ## Context
 
 The pytest-jux project requires adherence to professional development practices that ensure code quality, maintainability, documentation clarity, and operational reliability. This pytest plugin serves system administrators, integrators, and infrastructure engineers who need reliable JUnit XML processing with cryptographic verification.

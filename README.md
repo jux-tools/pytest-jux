@@ -534,6 +534,7 @@ Complete technical reference documentation:
 
 **Configuration:**
 - [Configuration Reference](docs/reference/configuration.md) - All configuration options
+- [Quality Configuration](docs/reference/quality-configuration.md) - Checks in the git hooks and CI
 - [Error Code Reference](docs/reference/error-codes.md) - Complete error catalog with solutions
 
 ### 💡 Explanation (Understanding-Oriented)
