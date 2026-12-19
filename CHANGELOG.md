@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Releases attach their SBOM, and it lists the runtime dependencies. Until now the release
+  workflow generated one with no components and did not attach it
+- The release notes show the real version in their verification commands
+- The SBOM guide describes the SBOM that is published, with commands that work
+
 ## [0.6.5] - 2026-12-19
 
 ### Changed
