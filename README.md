@@ -572,18 +572,13 @@ Conceptual understanding and design discussions:
 git clone https://github.com/jux-tools/pytest-jux.git
 cd pytest-jux
 
-# Create virtual environment
-uv venv
-source .venv/bin/activate  # or: .venv\Scripts\activate on Windows
-
-# Install development dependencies
-uv pip install -e ".[dev,security]"
-
-# Install the git hooks, then the push guard (git 2.54 or later)
-prek install --hook-type pre-commit --hook-type pre-push
-git config hook.push-refs.event pre-push
-git config hook.push-refs.command scripts/check-push-refs.sh
+# Install the locked dev dependencies, the git hooks and the push guard
+# (git 2.54 or later)
+make install-dev
 ```
+
+`make` runs every tool through `uv run`, so the virtual environment need not
+be activated. `make quality` runs every git hook on all files, as CI does.
 
 ### Development Commands
 
@@ -632,14 +627,12 @@ make security-full
 #### Architecture Validation
 
 ```bash
-# Validate C4 DSL architecture model
-podman run --rm -v "$(pwd)/docs/architecture:/usr/local/structurizr" \
-  structurizr/cli validate -workspace workspace.dsl
+# Validate the C4 model (the pre-commit hook runs this when it changes)
+scripts/check-c4.sh
 
-# Generate architecture diagrams
-podman run --rm -p 8080:8080 \
-  -v "$(pwd)/docs/architecture:/usr/local/structurizr" structurizr/lite
-# Open http://localhost:8080
+# Browse the diagrams at http://localhost:8080
+podman run --rm -p 8080:8080 -v "$(pwd)/docs/architecture:/usr/local/structurizr" \
+  docker.io/structurizr/structurizr:2026.09.19 local
 ```
 
 ### Project Structure

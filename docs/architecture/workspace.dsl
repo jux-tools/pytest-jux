@@ -163,7 +163,6 @@ workspace "pytest-jux" "Client-side pytest plugin for signing and publishing JUn
             }
         }
 
-        theme default
     }
 
     configuration {

@@ -91,13 +91,12 @@ Architecture models are maintained in `docs/architecture/` using Structurizr DSL
 
 **Validation Commands**:
 ```bash
-# Validate architecture models
-podman run --rm -v "$(pwd)/docs/architecture:/usr/local/structurizr" \
-  structurizr/cli validate -workspace workspace.dsl
+# Validate the C4 model (the pre-commit hook runs this when it changes)
+scripts/check-c4.sh
 
-# Generate visual diagrams
-podman run --rm -p 8080:8080 \
-  -v "$(pwd)/docs/architecture:/usr/local/structurizr" structurizr/lite
+# Browse the diagrams at http://localhost:8080
+podman run --rm -p 8080:8080 -v "$(pwd)/docs/architecture:/usr/local/structurizr" \
+  docker.io/structurizr/structurizr:2026.09.19 local
 ```
 
 ## Development Commands
