@@ -44,11 +44,13 @@ install-dev:
 	git config hook.push-refs.command scripts/check-push-refs.sh
 
 # Testing
+# The 85% coverage minimum in pyproject.toml applies to the whole suite, not to
+# the security tests alone
 test:
 	uv run pytest
 
 test-security:
-	uv run pytest tests/security/ -v --tb=short
+	uv run pytest tests/security/ -v --tb=short --no-cov
 
 test-cov:
 	uv run pytest --cov=pytest_jux --cov-report=term-missing --cov-report=html
@@ -76,7 +78,8 @@ security-scan:
 	uv run ruff check --select S pytest_jux/
 
 security-test:
-	uv run pytest tests/security/ -v --tb=short --cov=pytest_jux --cov-report=term-missing
+	uv run pytest tests/security/ -v --tb=short --cov=pytest_jux --cov-report=term-missing \
+		--cov-fail-under=0
 
 security-full: security-scan security-test
 	@echo "✓ Full security validation complete"
