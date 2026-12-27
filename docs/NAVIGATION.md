@@ -341,7 +341,7 @@ grep -r "class ClassName" pytest_jux/
 
 ## Still Can't Find What You Need?
 
-1. **Check the [Complete Documentation Index](INDEX.md)** - Full map of all docs
+1. **Check the [Complete Documentation Index](index.md)** - Full map of all docs
 2. **Search the documentation** - Use strategies above
 3. **Check [GitHub Issues](https://github.com/jux-tools/pytest-jux/issues)** - See if others asked
 4. **Review [ADRs](adr/README.md)** - Understand design decisions
@@ -350,7 +350,6 @@ grep -r "class ClassName" pytest_jux/
 **Still stuck?**
 - Open a [GitHub Issue](https://github.com/jux-tools/pytest-jux/issues/new)
 - Start a [GitHub Discussion](https://github.com/jux-tools/pytest-jux/discussions)
-- Check the [Contributing Guide](../CONTRIBUTING.md) for community guidelines
 
 ---
 

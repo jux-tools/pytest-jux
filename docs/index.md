@@ -96,6 +96,7 @@ Complete technical reference documentation:
 
 ### Configuration & Error Codes
 - **[Configuration Reference](reference/configuration.md)** - All configuration options (CLI, environment, files)
+- **[Quality Configuration](reference/quality-configuration.md)** - Checks in the git hooks and CI
 - **[Error Code Reference](reference/error-codes.md)** - Complete error catalog with solutions
 
 ---
@@ -150,7 +151,6 @@ Project management and planning documents:
 - **[README.md](../README.md)** - Project overview and quick start
 - **[CHANGELOG.md](../CHANGELOG.md)** - Release history and changes
 - **[ROADMAP.md](ROADMAP.md)** - Strategic roadmap and future plans
-- **[CONTRIBUTING.md](../CONTRIBUTING.md)** - Contribution guidelines
 - **[LICENSE](../LICENSE)** - Apache License 2.0
 
 ---
@@ -259,7 +259,6 @@ grep -rn "search term" docs/
 
 **Still stuck?**
 - Open a [GitHub Issue](https://github.com/jux-tools/pytest-jux/issues/new)
-- Check the [Contributing Guide](../CONTRIBUTING.md) for community guidelines
 
 ---
 
@@ -284,11 +283,8 @@ grep -rn "search term" docs/
 
 ## 🤝 Contributing to Documentation
 
-Found a typo? Want to improve a guide? See **[CONTRIBUTING.md](../CONTRIBUTING.md)** for:
-- Documentation standards
-- How to submit improvements
-- Documentation review process
-- Diátaxis principles
+Found a typo? Want to improve a guide? Open an issue or a pull request on
+GitHub. The documentation follows the [Diátaxis framework](https://diataxis.fr/).
 
 ---
 

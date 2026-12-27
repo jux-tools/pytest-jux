@@ -5,7 +5,7 @@ This directory contains detailed release notes for each version of pytest-jux.
 ## Available Release Notes
 
 - **[v0.3.0](v0.3.0.md)** (2025-10-24) - Metadata Integration (Breaking Changes)
-- **[v0.2.1](../../CHANGELOG.md#021---2025-10-21)** - OpenSSF Best Practices Badge
+- **[v0.2.1](../../CHANGELOG.md#021---2025-10-20)** - OpenSSF Best Practices Badge
 - **[v0.2.0](../../CHANGELOG.md#020---2025-10-20)** - Documentation & User Experience
 
 ## About Release Notes

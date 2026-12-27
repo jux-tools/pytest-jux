@@ -464,19 +464,19 @@ jux-cache clear-queue --confirm
 
 | Feature | LOCAL | API | BOTH | CACHE |
 |---------|-------|-----|------|-------|
-| **Storage** |
+| **Storage** | | | | |
 | Local filesystem | ✅ | ❌ | ✅ | ✅ |
 | API server | ❌ | ✅ | ✅ | ✅ (when available) |
 | Offline queue | ❌ | ❌ | ❌ | ✅ |
-| **Requirements** |
+| **Requirements** | | | | |
 | Network required | ❌ | ✅ | ✅ | ❌ |
 | API server required | ❌ | ✅ | ✅ | ⚠️ (optional) |
 | Disk space | Low | None | High | Medium |
-| **Behavior** |
+| **Behavior** | | | | |
 | Offline capable | ✅ | ❌ | ❌ | ✅ |
 | Real-time API | ❌ | ✅ | ✅ | ⚠️ (when online) |
 | Automatic retry | ❌ | ❌ | ❌ | ✅ |
-| **Best For** |
+| **Best For** | | | | |
 | Development | ✅ | ❌ | ❌ | ❌ |
 | Production CI/CD | ❌ | ✅ | ⚠️ | ⚠️ |
 | Unreliable network | ❌ | ❌ | ❌ | ✅ |
@@ -664,7 +664,7 @@ Now that you understand storage modes:
 
 - **[Multi-Environment Configuration](multi-environment-config.md)** - Configure different modes per environment
 - **[CI/CD Deployment](ci-cd-deployment.md)** - Integrate with your pipeline
-- **[Managing Cached Reports](managing-cached-reports.md)** - Maintain local storage
+- **[Managing Cached Reports](manage-report-cache.md)** - Maintain local storage
 - **[Troubleshooting Guide](troubleshooting.md)** - Fix common issues
 
 ## Related Documentation

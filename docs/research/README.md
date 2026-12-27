@@ -158,20 +158,19 @@ All research findings were validated through:
 ### pytest-jux User Documentation (Diátaxis Framework)
 
 **Tutorials** (Learning-oriented):
-- [Getting Started with Signing](../tutorials/getting-started-signing.md) *(Coming soon)*
+- [Your First Signed Report](../tutorials/first-signed-report.md)
+- [Setting Up Signing Keys](../tutorials/setting-up-signing-keys.md)
 
 **How-To Guides** (Task-oriented):
-- [How to Sign Test Reports](../howto/sign-test-reports.md)
-- [How to Configure CI/CD Signing](../howto/cicd-signing-setup.md) *(Coming soon)*
-- [How to Verify Signatures](../howto/verify-signatures.md) *(Coming soon)*
+- [CI/CD Deployment](../howto/ci-cd-deployment.md)
 
 **Reference** (Information-oriented):
-- [Configuration Reference](../reference/configuration.md#signing-options)
-- [API Reference: Signer Module](../reference/api/signer.md) *(Coming soon)*
+- [Configuration Reference](../reference/configuration.md)
+- [API Reference: Signer Module](../reference/api/signer.md)
+- [API Reference: Verifier Module](../reference/api/verifier.md)
 
 **Explanation** (Understanding-oriented):
-- [Why XMLDSig for JUnit XML?](../explanation/why-xmldsig.md) *(Coming soon)*
-- [Security Model](../security/digital-signatures.md)
+- [Security Model](../explanation/security.md)
 
 ---
 

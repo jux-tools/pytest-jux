@@ -692,8 +692,8 @@ openssl dgst -sha256 -hmac "shared-secret" junit-report.xml | \
 
 - [Research: XMLDSig and GPG Compatibility](./xmldsig-gpg-compatibility.md)
 - [Research: Digital Signature Provenance](./digital-signature-provenance.md)
-- [How-To: Sign Test Reports](../howto/sign-test-reports.md)
-- [Security: Digital Signatures](../security/digital-signatures.md)
+- [Tutorial: First Signed Report](../tutorials/first-signed-report.md)
+- [Security](../explanation/security.md)
 
 ### Standards
 

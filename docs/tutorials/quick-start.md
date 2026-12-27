@@ -277,9 +277,9 @@ chmod 700 ~/.local/share/jux
 
 ## Getting Help
 
-- **Documentation:** [docs/](../../)
+- **Documentation:** [Documentation index](../index.md)
 - **Issues:** [GitHub Issues](https://github.com/jux-tools/pytest-jux/issues)
-- **Security:** [Security Policy](../../security/SECURITY.md)
+- **Security:** [Security Policy](../security/SECURITY.md)
 
 ---
 

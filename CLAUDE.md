@@ -26,7 +26,7 @@ pytest-jux is part of a **client-server architecture**:
 - **jux-openapi (API Contract)**: Source of truth for the REST API specification
   - OpenAPI specs: `../jux-openapi/specs/v1/`
   - Versioning policy: `../jux-openapi/docs/VERSIONING.md`
-  - See [jux-openapi](../jux-openapi/) for full documentation
+  - See [jux-openapi](https://github.com/jux-tools/jux-openapi) for full documentation
 
 **API Compliance**: pytest-jux v0.4.0 is compliant with jux-openapi API v1.0.0.
 
@@ -70,7 +70,7 @@ This project uses ADRs to track significant architectural decisions. Current dec
   - SQLAlchemy, Alembic, psycopg removed (not used in client-side plugin)
   - Database functionality resides in Jux API Server (separate project)
   - Reduces installation size by ~15MB
-- **[ADR-0011](docs/adr/0011-integrate-pytest-metadata.md)**: Integrate pytest-metadata for XML-embedded metadata
+- **[ADR-0011](docs/adr/0011-integrate-metadata-with-pytest-metadata.md)**: Integrate pytest-metadata for XML-embedded metadata
   - Remove JSON sidecar files (breaking change)
   - Embed all metadata in JUnit XML `<properties>` elements
   - Include metadata in XMLDSig signature for tamper-proof provenance
@@ -91,13 +91,12 @@ Architecture models are maintained in `docs/architecture/` using Structurizr DSL
 
 **Validation Commands**:
 ```bash
-# Validate architecture models
-podman run --rm -v "$(pwd)/docs/architecture:/usr/local/structurizr" \
-  structurizr/cli validate -workspace workspace.dsl
+# Validate the C4 model (the pre-commit hook runs this when it changes)
+scripts/check-c4.sh
 
-# Generate visual diagrams
-podman run --rm -p 8080:8080 \
-  -v "$(pwd)/docs/architecture:/usr/local/structurizr" structurizr/lite
+# Browse the diagrams at http://localhost:8080
+podman run --rm -p 8080:8080 -v "$(pwd)/docs/architecture:/usr/local/structurizr" \
+  docker.io/structurizr/structurizr:2026.09.19 local
 ```
 
 ## Development Commands
@@ -247,7 +246,7 @@ git push home --delete release/0.1.x  # If pushed to remote
 
 #### Quick Reference: Remote Names
 
-- **home**: Primary remote (ssh://gm@yoda.local:2022/volume1/git/pytest-jux.git)
+- **home**: Primary remote (private Git server)
   - All branches can be pushed here
 - **github**: Secondary remote (git@github.com:jrjsmrtn/pytest-jux.git)
   - Only `main` branch allowed (enforced by pre-push hook)
@@ -346,8 +345,7 @@ Following ADR-0002, this project uses **TDD-only** (no BDD) because it's a techn
 
 ### Test Coverage Requirements
 
-- **Overall**: >85% code coverage
-- **Cryptographic Code**: 100% coverage (security-critical)
+- **Overall**: at least 85%, enforced by pytest
 - **Property-Based Testing**: Use hypothesis for C14N edge cases
 
 ### Test Structure
@@ -648,7 +646,7 @@ pytest --junit-xml=report.xml --metadata project "my-custom-project-name"
 
 ### Cryptographic Code Requirements
 
-1. **100% Test Coverage**: All crypto code paths must be tested
+1. **Tests**: All crypto code paths must be tested
 2. **Type Checking**: Use ty, with the rules in `pyproject.toml`
 3. **Human Review**: All crypto changes require manual review
 4. **Dependency Auditing**: Regular security scans of dependencies
@@ -658,7 +656,7 @@ pytest --junit-xml=report.xml --metadata project "my-custom-project-name"
 
 Before committing crypto-related changes:
 
-- [ ] 100% test coverage for new crypto code
+- [ ] New crypto code paths are tested
 - [ ] ty passes (`uv run ty check pytest_jux`)
 - [ ] Manual code review completed
 - [ ] Security implications documented
@@ -695,14 +693,14 @@ Each sprint should have:
 3. **Refactor**: Improve code quality
 4. **Type Check**: Ensure ty passes (`uv run ty check pytest_jux`)
 5. **Format**: Run ruff format (`uv run ruff format .`)
-6. **Coverage**: Verify ≥88% coverage (≥90% for crypto modules)
+6. **Coverage**: Verify at least 85%
 7. **Commit**: Use conventional commit format
 8. **Update Docs**: If needed (Diátaxis structure)
 
 ### Pull Request Checklist
 
 - [ ] All tests pass (`uv run pytest`)
-- [ ] Code coverage ≥88% overall (≥90% for crypto modules)
+- [ ] Code coverage at least 85%
 - [ ] Type checking passes (`uv run ty check pytest_jux`)
 - [ ] Code formatted (`uv run ruff format --check .`)
 - [ ] Linting clean (`uv run ruff check .`)
@@ -729,7 +727,7 @@ Each sprint should have:
 - [JUnit XML Schema](https://github.com/windyroad/JUnit-Schema/blob/master/JUnit.xsd)
 - [C4 Model](https://c4model.com/)
 - [Structurizr DSL](https://docs.structurizr.com/dsl)
-- [AI-Assisted Project Orchestration Patterns](../ai-assisted-project-orchestration/)
+- AI-Assisted Project Orchestration Patterns (a private repository)
 
 ## Status
 

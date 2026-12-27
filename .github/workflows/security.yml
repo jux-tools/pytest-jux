@@ -41,8 +41,6 @@ jobs:
         run: |
           uv export --locked --no-hashes --no-emit-project --extra dev \
             --output-file locked-requirements.txt
-          uv export --locked --no-hashes --no-emit-project --all-extras \
-            --output-file all-extras-requirements.txt
 
       - name: Run pip-audit (PyPA Official)
         run: |
@@ -50,17 +48,9 @@ jobs:
           uvx pip-audit --no-deps --disable-pip -r locked-requirements.txt \
             --desc --format json --output pip-audit-report.json || true
           # Run with human-readable output and fail on vulnerabilities
-          echo "Running pip-audit with vulnerability detection..."
-          uvx pip-audit --no-deps --disable-pip -r locked-requirements.txt --desc --strict || {
-            echo "::warning::pip-audit found vulnerabilities in dependencies"
-            exit 1
-          }
-
-      # The optional `security` and `docs` extras are not installed by CI, but
-      # they are locked, and Trivy scans the whole uv.lock: gate on them too.
-      - name: Run pip-audit on all extras
-        run: |
-          uvx pip-audit --no-deps --disable-pip -r all-extras-requirements.txt --desc --strict
+          # Fail on any version uv.lock holds, with every extra and for every
+          # Python: the export above keeps only this runner's versions
+          scripts/audit-dependencies.sh
 
       - name: Run Ruff Security Rules
         run: |

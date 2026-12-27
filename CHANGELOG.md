@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-27
+
+### Fixed
+
+- The dependency audit checks every version in `uv.lock`, in the git hook and in the weekly
+  security workflow. It skipped the versions locked only for a Python other than the one it
+  ran on
+- The C4 model loads no theme from `static.structurizr.com`, which no longer resolves, so it
+  validates again
+- 48 broken links in the documentation, and a table that did not render
+- Releases attach their SBOM, and it lists the runtime dependencies. Until now the release
+  workflow generated one with no components and did not attach it
+- The GitHub release notes include the changelog entry; until now they left it out. A release
+  without an entry, or with an incomplete SBOM, stops before anything is published
+- The release notes show the real version in their verification commands
+- The SBOM guide describes the SBOM that is published, with commands that work
+
+### Changed
+
+- The `docs` extra installs on Python 3.13 or later only, with Sphinx 9.2 and docutils 0.23.2.
+  On older Pythons, Sphinx accepts only a docutils with two known vulnerabilities
+  (CVE-2026-144963, CVE-2026-144966)
+- The pre-commit hook validates the C4 model with Structurizr when it changes, and CI
+  validates it on every run
+- `make` runs each tool through `uv run`, `make quality` runs the git hooks as CI does, and
+  `make security-scan` fails when it finds a problem instead of always passing
+- Development: check the dependencies in `uv.lock` for known vulnerabilities with `pip-audit` before
+  each push
+- Development: check links and tables in the Markdown files with `rumdl`
+- Development: scan the whole history for secrets before each push and in CI. The CI scan looked at
+  staged changes only, so it checked nothing
+- Development: ruff 0.17.8, and the hooks run the version in `uv.lock`
+- Development: CI runs linting, formatting and type checking, and tests Python 3.13
+- Development: one coverage target, the enforced 85%
+
 ## [0.6.5] - 2026-12-19
 
 ### Changed

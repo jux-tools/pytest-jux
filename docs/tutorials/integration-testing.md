@@ -789,8 +789,7 @@ Now that you've mastered integration, try:
 ### Production Deployment
 
 - **[Security Best Practices](../explanation/security.md)**: Production security guidelines
-- **[Key Management Guide](../howto/key-management.md)**: Enterprise key management
-- **[Monitoring Guide](../howto/monitoring.md)**: Monitor signing operations
+- **[Secure Key Storage](../howto/secure-key-storage.md)**: Protect the signing keys
 
 ---
 

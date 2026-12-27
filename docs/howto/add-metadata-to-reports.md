@@ -357,8 +357,8 @@ echo '{"key": "value"}' | python -m json.tool
 
 - [pytest-metadata Documentation](https://github.com/pytest-dev/pytest-metadata)
 - [JUnit XML Schema](https://github.com/windyroad/JUnit-Schema)
-- [pytest-jux Storage Guide](../reference/storage.md)
-- [Signing Reports Guide](signing-reports.md)
+- [Storage API](../reference/api/storage.md)
+- [Your First Signed Report](../tutorials/first-signed-report.md)
 
 ## Example Workflow
 

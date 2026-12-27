@@ -398,9 +398,9 @@ export JUX_SIGNING_KEY=./pytest_signing_key.pem
 
 ### pytest-jux Documentation
 
-- [Security: Digital Signatures](../security/digital-signatures.md)
-- [How-To: Sign Test Reports](../howto/sign-test-reports.md)
-- [Reference: Signing Configuration](../reference/configuration.md#signing-options)
+- [Security](../explanation/security.md)
+- [Tutorial: First Signed Report](../tutorials/first-signed-report.md)
+- [Reference: Signing Configuration](../reference/configuration.md)
 
 ---
 

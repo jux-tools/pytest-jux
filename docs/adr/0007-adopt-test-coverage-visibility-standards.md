@@ -6,6 +6,10 @@
 **Consulted**: OpenSSF Best Practices Badge criteria, Python packaging community standards
 **Informed**: pytest-jux contributors and users
 
+**Amended** 2026-12-19: the one coverage target is the enforced 85%. The separate target for
+cryptographic code is dropped: that code moved to py-juxlib, and the modules here re-export or
+wrap it.
+
 ## Context
 
 ### Current State

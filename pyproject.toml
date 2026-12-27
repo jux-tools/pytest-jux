@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytest-jux"
-version = "0.6.5"
+version = "0.6.6"
 description = "A pytest plugin for signing and publishing JUnit XML test reports to the Jux REST API"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -50,7 +50,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "ruff>=0.1",
+    "ruff>=0.17.8",
     "ty>=1.5.0",
     "pytest-cov>=4.1",
     "pytest-mock>=3.12",
@@ -61,6 +61,8 @@ dev = [
     "responses>=0.25",
     "hypothesis>=6.92",
     "prek>=0.5.10",
+    "rumdl>=0.4.2",
+    "pip-audit>=2.7",
 ]
 
 security = [
@@ -71,12 +73,12 @@ security = [
 # its advisories requires it, and furo pulls soupsieve in through beautifulsoup4.
 # The package itself still supports 3.11.0+ (Debian 12 ships 3.11.2).
 docs = [
-    "sphinx>=8.0; python_full_version >= '3.11.5'",
-    "myst-parser>=4.0; python_full_version >= '3.11.5'",
-    "linkify-it-py>=2.0; python_full_version >= '3.11.5'",  # docs/conf.py enables MyST linkify
-    "sphinx-argparse-cli>=1.18; python_full_version >= '3.11.5'",
-    "sphinx-autodoc-typehints>=2.0; python_full_version >= '3.11.5'",
-    "furo>=2024.0; python_full_version >= '3.11.5'",  # Modern Sphinx theme
+    "sphinx>=8.0; python_full_version >= '3.13'",
+    "myst-parser>=4.0; python_full_version >= '3.13'",
+    "linkify-it-py>=2.0; python_full_version >= '3.13'",  # docs/conf.py enables MyST linkify
+    "sphinx-argparse-cli>=1.18; python_full_version >= '3.13'",
+    "sphinx-autodoc-typehints>=2.0; python_full_version >= '3.13'",
+    "furo>=2024.0; python_full_version >= '3.13'",  # Modern Sphinx theme
 ]
 
 [project.urls]
@@ -158,6 +160,14 @@ exclude_lines = [
 [tool.coverage.html]
 directory = "htmlcov"
 
+[tool.rumdl]
+# What breaks a page for its reader. The style rules are left off.
+enable = [
+    "MD051",  # links to a heading that does not exist
+    "MD056",  # table rows with the wrong number of cells
+    "MD057",  # relative links to a file that does not exist
+]
+
 [tool.ty.rules]
 # Off by default, and part of what mypy's strict mode checked. Missing annotations
 # are ruff's ANN rules.
@@ -194,6 +204,7 @@ mypy-init-return = true  # __init__ needs no return type if its arguments have t
 "tests/*" = ["ANN", "B008", "S101", "S320"]  # S101: assert; S320: lxml parses test-generated fixtures
 
 [tool.ruff.format]
+exclude = ["*.md"]  # ruff would also format the code blocks in Markdown
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false

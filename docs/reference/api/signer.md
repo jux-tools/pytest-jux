@@ -673,8 +673,8 @@ Path("signed-results/junit.xml").write_bytes(etree.tostring(signed_report))
 - **[canonicalizer API](canonicalizer.md)**: XML canonicalization (used before signing)
 - **[verifier API](verifier.md)**: Advanced signature verification
 - **[plugin API](plugin.md)**: Automated signing during pytest execution
-- **[jux-keygen CLI](../cli/jux-keygen.md)**: Generate signing keys
-- **[jux-sign CLI](../cli/jux-sign.md)**: Command-line signing tool
+- **[jux-keygen CLI](../cli/index.md#jux-keygen)**: Generate signing keys
+- **[jux-sign CLI](../cli/index.md#jux-sign)**: Command-line signing tool
 - **[W3C XML-Signature](https://www.w3.org/TR/xmldsig-core/)**: XMLDSig specification
 
 ---

@@ -5,7 +5,7 @@ Use this checklist when creating a new release of pytest-jux.
 ## Pre-Release Checklist
 
 - [ ] All tests passing on `develop` branch
-- [ ] Code coverage meets requirements (>85%, crypto code 100%)
+- [ ] Code coverage meets requirements (at least 85%)
 - [ ] All GitHub Actions workflows passing
 - [ ] Documentation updated (if needed)
 - [ ] CHANGELOG.md has [Unreleased] section with all changes
@@ -191,7 +191,7 @@ git push home main --force
 ## Notes
 
 **Current Remotes:**
-- `home`: ssh://gm@yoda.local:2022/volume1/git/pytest-jux.git (all branches)
+- `home`: private Git server (all branches)
 - `github`: git@github.com:jrjsmrtn/pytest-jux.git (main only)
 
 **Branch Protection:**
